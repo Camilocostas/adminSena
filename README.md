@@ -1,61 +1,230 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+markdown
+# AdminSena - Sistema de Gestión de Migraciones
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-12.0-red.svg)
+![PHP](https://img.shields.io/badge/PHP-8.2-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Blade](https://img.shields.io/badge/Blade-59%25-orange)
+![PHP](https://img.shields.io/badge/PHP-40.4%25-purple)
 
-## About Laravel
+## 📋 Descripción
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**AdminSena** es un sistema de gestión de migraciones para el SENA, diseñado para administrar y controlar eficientemente los procesos migratorios. Desarrollado con **Laravel 12**, esta aplicación proporciona una interfaz robusta y segura para la gestión de datos migratorios.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### ✨ Características Principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Gestión completa de procesos migratorios
+- Arquitectura moderna basada en Laravel 12
+- Sistema de autenticación y autorización
+- Migraciones de base de datos optimizadas
+- Interfaz responsiva con Blade
+- Pruebas automatizadas con PestPHP
 
-## Learning Laravel
+## 🚀 Requisitos del Sistema
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **PHP**: ^8.2
+- **Composer**: Última versión estable
+- **MySQL/MariaDB**: 8.0+
+- **Node.js**: 16+ (para assets)
+- **NPM** o **Yarn**
+- **Docker** (opcional, para Laravel Sail)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📦 Instalación
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Opción 1: Instalación Local
 
-## Laravel Sponsors
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/Camilocostas/adminSena.git
+   cd adminSena
+Instalar dependencias PHP
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+bash
+composer install
+Instalar dependencias JavaScript (si se usan)
 
-### Premium Partners
+bash
+npm install && npm run build
+Configurar entorno
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+bash
+cp .env.example .env
+php artisan key:generate
+Configurar base de datos en .env
 
-## Contributing
+env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=adminSena
+DB_USERNAME=root
+DB_PASSWORD=
+Ejecutar migraciones
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+bash
+php artisan migrate
+Ejecutar servidor de desarrollo
 
-## Code of Conduct
+bash
+php artisan serve
+Opción 2: Usando Laravel Sail (Docker)
+Clonar y configurar
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+bash
+git clone https://github.com/Camilocostas/adminSena.git
+cd adminSena
+cp .env.example .env
+Iniciar con Sail
 
-## Security Vulnerabilities
+bash
+./vendor/bin/sail up -d
+Generar key y ejecutar migraciones
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+bash
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate
+Acceder a la aplicación
 
-## License
+text
+http://localhost
+🏗️ Estructura del Proyecto
+text
+adminSena/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/    # Controladores principales
+│   │   └── Middleware/     # Middlewares personalizados
+│   ├── Models/            # Modelos Eloquent
+│   └── Providers/         # Proveedores de servicios
+├── database/
+│   ├── migrations/        # ✅ Migraciones principales
+│   ├── seeders/          # Datos de prueba
+│   └── factories/        # Fábricas para testing
+├── resources/
+│   ├── views/            # Vistas Blade (59% del código)
+│   └── css/              # Estilos
+├── tests/
+│   ├── Feature/          # Pruebas de características
+│   └── Unit/            # Pruebas unitarias
+├── routes/
+│   ├── web.php          # Rutas web
+│   └── api.php          # Rutas API
+└── docker/              # Configuración Docker
+🔧 Comandos Útiles
+Desarrollo
+bash
+# Ejecutar servidor de desarrollo
+php artisan serve
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Ejecutar pruebas
+php artisan test
+
+# Formatear código (Laravel Pint)
+./vendor/bin/pint
+
+# Limpiar caché
+php artisan cache:clear
+php artisan route:clear
+php artisan view:clear
+
+# Interacción con base de datos
+php artisan tinker
+Migraciones
+bash
+# Ejecutar migraciones
+php artisan migrate
+
+# Crear nueva migración
+php artisan make:migration nombre_de_la_migracion
+
+# Ejecutar migraciones en producción
+php artisan migrate --force
+
+# Revertir última migración
+php artisan migrate:rollback
+Testing (PestPHP)
+bash
+# Ejecutar todas las pruebas
+php artisan test
+
+# Ejecutar pruebas específicas
+php artisan test --filter=NombreTest
+
+# Generar cobertura de pruebas
+php artisan test --coverage
+🧪 Pruebas
+AdminSena utiliza PestPHP para las pruebas automatizadas. Para ejecutar las pruebas:
+
+bash
+# Todas las pruebas
+./vendor/bin/pest
+
+# Con cobertura
+./vendor/bin/pest --coverage
+
+# Modo para desarrolladores
+./vendor/bin/pest --colors=always
+📊 Gestión de Migraciones
+El sistema utiliza migraciones de Laravel para gestionar la estructura de la base de datos. Las principales migraciones se encuentran en database/migrations/ y están organizadas por fechas.
+
+Convenciones de Migraciones
+Formato: YYYY_MM_DD_HHmmss_nombre_de_la_migracion.php
+
+Roles: Migraciones estructuradas para SENA
+
+Seeders: Datos de prueba con FakerPHP
+
+🤝 Contribuciones
+¡Las contribuciones son bienvenidas!
+
+Fork el repositorio
+
+Crea una rama para tu característica
+
+bash
+git checkout -b feature/nueva-caracteristica
+Commit tus cambios
+
+bash
+git commit -m "Añadir: nueva característica"
+Push a la rama
+
+bash
+git push origin feature/nueva-caracteristica
+Abre un Pull Request
+
+Estándares de Código
+Seguir PSR-12
+
+Usar Laravel Pint para formateo
+
+Escribir pruebas con PestPHP
+
+Documentar el código cuando sea necesario
+
+📄 Licencia
+Este proyecto está bajo la Licencia MIT. Ver el archivo LICENSE para más detalles.
+
+🛠️ Stack Tecnológico
+Tecnología	Versión	Propósito
+Laravel	12.0	Framework principal
+PHP	^8.2	Lenguaje de programación
+Blade	-	Sistema de templates
+MySQL	8.0+	Base de datos
+PestPHP	^3.8	Pruebas automatizadas
+Laravel Sail	^1.41	Entorno Docker
+Laravel Pint	^1.24	Formateo de código
+FakerPHP	^1.23	Datos de prueba
+📝 Notas de Desarrollo
+Estado: Activo
+
+Fecha Inicial: 2 de septiembre de 2025
+
+Rama Principal: main
+
+Últimas Actualizaciones: Migraciones activas
+
+📞 Contacto
+Repositorio: Camilocostas/adminSena
+
+Issues: GitHub Issues
