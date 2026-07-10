@@ -1,17 +1,19 @@
-markdown
-# AdminSena - Sistema de Gestión de Migraciones
+<div align="center">
 
-![Laravel](https://img.shields.io/badge/Laravel-12.0-red.svg)
-![PHP](https://img.shields.io/badge/PHP-8.2-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Blade](https://img.shields.io/badge/Blade-59%25-orange)
-![PHP](https://img.shields.io/badge/PHP-40.4%25-purple)
+# AdminSena — Sistema de Gestión de Migraciones
+
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Blade](https://img.shields.io/badge/Blade-F55247?style=flat-square&logo=laravel&logoColor=white)
+
+</div>
 
 ## 📋 Descripción
 
-**AdminSena** es un sistema de gestión de migraciones para el SENA, diseñado para administrar y controlar eficientemente los procesos migratorios. Desarrollado con **Laravel 12**, esta aplicación proporciona una interfaz robusta y segura para la gestión de datos migratorios.
+AdminSena es un sistema de gestión de migraciones para el SENA, diseñado para administrar y controlar eficientemente los procesos migratorios. Desarrollado con **Laravel 12**, proporciona una interfaz robusta y segura para la gestión de datos migratorios.
 
-### ✨ Características Principales
+## ✨ Características principales
 
 - Gestión completa de procesos migratorios
 - Arquitectura moderna basada en Laravel 12
@@ -20,211 +22,188 @@ markdown
 - Interfaz responsiva con Blade
 - Pruebas automatizadas con PestPHP
 
-## 🚀 Requisitos del Sistema
+## 🚀 Requisitos del sistema
 
-- **PHP**: ^8.2
-- **Composer**: Última versión estable
-- **MySQL/MariaDB**: 8.0+
-- **Node.js**: 16+ (para assets)
-- **NPM** o **Yarn**
-- **Docker** (opcional, para Laravel Sail)
+| Requisito | Versión |
+|---|---|
+| PHP | ^8.2 |
+| Composer | Última versión estable |
+| MySQL / MariaDB | 8.0+ |
+| Node.js | 16+ (para assets) |
+| Docker | Opcional, para Laravel Sail |
 
 ## 📦 Instalación
 
-### Opción 1: Instalación Local
+### Opción 1 — Instalación local
 
-1. **Clonar el repositorio**
-   ```bash
-   git clone https://github.com/Camilocostas/adminSena.git
-   cd adminSena
-Instalar dependencias PHP
+**1. Clonar el repositorio**
+```bash
+git clone https://github.com/Camilocostas/adminSena.git
+cd adminSena
+```
 
-bash
+**2. Instalar dependencias PHP**
+```bash
 composer install
-Instalar dependencias JavaScript (si se usan)
+```
 
-bash
+**3. Instalar dependencias JavaScript** (si se usan)
+```bash
 npm install && npm run build
-Configurar entorno
+```
 
-bash
+**4. Configurar entorno**
+```bash
 cp .env.example .env
 php artisan key:generate
-Configurar base de datos en .env
+```
 
-env
+**5. Configurar base de datos** en tu archivo `.env`:
+```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=adminSena
 DB_USERNAME=root
 DB_PASSWORD=
-Ejecutar migraciones
+```
 
-bash
+**6. Ejecutar migraciones**
+```bash
 php artisan migrate
-Ejecutar servidor de desarrollo
+```
 
-bash
+**7. Ejecutar servidor de desarrollo**
+```bash
 php artisan serve
-Opción 2: Usando Laravel Sail (Docker)
-Clonar y configurar
+```
 
-bash
+### Opción 2 — Usando Laravel Sail (Docker)
+
+```bash
 git clone https://github.com/Camilocostas/adminSena.git
 cd adminSena
 cp .env.example .env
-Iniciar con Sail
 
-bash
 ./vendor/bin/sail up -d
-Generar key y ejecutar migraciones
-
-bash
 ./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate
-Acceder a la aplicación
+```
 
-text
-http://localhost
-🏗️ Estructura del Proyecto
-text
+Accede a la aplicación en `http://localhost`.
+
+## 🏗️ Estructura del proyecto
+
+```
 adminSena/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/    # Controladores principales
 │   │   └── Middleware/     # Middlewares personalizados
-│   ├── Models/            # Modelos Eloquent
-│   └── Providers/         # Proveedores de servicios
+│   ├── Models/              # Modelos Eloquent
+│   └── Providers/           # Proveedores de servicios
 ├── database/
-│   ├── migrations/        # ✅ Migraciones principales
-│   ├── seeders/          # Datos de prueba
-│   └── factories/        # Fábricas para testing
+│   ├── migrations/          # Migraciones principales
+│   ├── seeders/              # Datos de prueba
+│   └── factories/            # Fábricas para testing
 ├── resources/
-│   ├── views/            # Vistas Blade (59% del código)
-│   └── css/              # Estilos
+│   ├── views/                # Vistas Blade
+│   └── css/                  # Estilos
 ├── tests/
-│   ├── Feature/          # Pruebas de características
-│   └── Unit/            # Pruebas unitarias
+│   ├── Feature/               # Pruebas de características
+│   └── Unit/                  # Pruebas unitarias
 ├── routes/
-│   ├── web.php          # Rutas web
-│   └── api.php          # Rutas API
-└── docker/              # Configuración Docker
-🔧 Comandos Útiles
-Desarrollo
-bash
-# Ejecutar servidor de desarrollo
-php artisan serve
+│   ├── web.php                # Rutas web
+│   └── api.php                # Rutas API
+└── docker/                     # Configuración Docker
+```
 
-# Ejecutar pruebas
-php artisan test
+## 🔧 Comandos útiles
 
-# Formatear código (Laravel Pint)
-./vendor/bin/pint
-
-# Limpiar caché
-php artisan cache:clear
+### Desarrollo
+```bash
+php artisan serve              # Ejecutar servidor de desarrollo
+php artisan test               # Ejecutar pruebas
+./vendor/bin/pint               # Formatear código (Laravel Pint)
+php artisan cache:clear         # Limpiar caché
 php artisan route:clear
 php artisan view:clear
+php artisan tinker              # Interacción con base de datos
+```
 
-# Interacción con base de datos
-php artisan tinker
-Migraciones
-bash
-# Ejecutar migraciones
-php artisan migrate
+### Migraciones
+```bash
+php artisan migrate                              # Ejecutar migraciones
+php artisan make:migration nombre_de_la_migracion  # Crear nueva migración
+php artisan migrate --force                       # Ejecutar en producción
+php artisan migrate:rollback                      # Revertir última migración
+```
 
-# Crear nueva migración
-php artisan make:migration nombre_de_la_migracion
+### Testing (PestPHP)
+```bash
+./vendor/bin/pest                # Todas las pruebas
+./vendor/bin/pest --coverage     # Con cobertura
+./vendor/bin/pest --colors=always # Modo desarrollador
+```
 
-# Ejecutar migraciones en producción
-php artisan migrate --force
+## 📊 Gestión de migraciones
 
-# Revertir última migración
-php artisan migrate:rollback
-Testing (PestPHP)
-bash
-# Ejecutar todas las pruebas
-php artisan test
+El sistema utiliza migraciones de Laravel para gestionar la estructura de la base de datos. Se encuentran en `database/migrations/`, organizadas por fecha.
 
-# Ejecutar pruebas específicas
-php artisan test --filter=NombreTest
+**Convenciones:**
+- Formato: `YYYY_MM_DD_HHmmss_nombre_de_la_migracion.php`
+- Roles: migraciones estructuradas específicamente para SENA
+- Seeders: datos de prueba generados con FakerPHP
 
-# Generar cobertura de pruebas
-php artisan test --coverage
-🧪 Pruebas
-AdminSena utiliza PestPHP para las pruebas automatizadas. Para ejecutar las pruebas:
+## 🤝 Contribuciones
 
-bash
-# Todas las pruebas
-./vendor/bin/pest
-
-# Con cobertura
-./vendor/bin/pest --coverage
-
-# Modo para desarrolladores
-./vendor/bin/pest --colors=always
-📊 Gestión de Migraciones
-El sistema utiliza migraciones de Laravel para gestionar la estructura de la base de datos. Las principales migraciones se encuentran en database/migrations/ y están organizadas por fechas.
-
-Convenciones de Migraciones
-Formato: YYYY_MM_DD_HHmmss_nombre_de_la_migracion.php
-
-Roles: Migraciones estructuradas para SENA
-
-Seeders: Datos de prueba con FakerPHP
-
-🤝 Contribuciones
 ¡Las contribuciones son bienvenidas!
 
-Fork el repositorio
+```bash
+# 1. Fork el repositorio
 
-Crea una rama para tu característica
-
-bash
+# 2. Crea una rama para tu característica
 git checkout -b feature/nueva-caracteristica
-Commit tus cambios
 
-bash
-git commit -m "Añadir: nueva característica"
-Push a la rama
+# 3. Commit tus cambios
+git commit -m "feat: añadir nueva característica"
 
-bash
+# 4. Push a la rama
 git push origin feature/nueva-caracteristica
-Abre un Pull Request
 
-Estándares de Código
-Seguir PSR-12
+# 5. Abre un Pull Request
+```
 
-Usar Laravel Pint para formateo
+**Estándares de código:**
+- Seguir PSR-12
+- Usar Laravel Pint para formateo
+- Escribir pruebas con PestPHP
+- Documentar el código cuando sea necesario
 
-Escribir pruebas con PestPHP
+## 🛠️ Stack tecnológico
 
-Documentar el código cuando sea necesario
+| Tecnología | Versión | Propósito |
+|---|---|---|
+| Laravel | 12.0 | Framework principal |
+| PHP | ^8.2 | Lenguaje de programación |
+| Blade | - | Sistema de templates |
+| MySQL | 8.0+ | Base de datos |
+| PestPHP | ^3.8 | Pruebas automatizadas |
+| Laravel Sail | ^1.41 | Entorno Docker |
+| Laravel Pint | ^1.24 | Formateo de código |
+| FakerPHP | ^1.23 | Datos de prueba |
 
-📄 Licencia
-Este proyecto está bajo la Licencia MIT. Ver el archivo LICENSE para más detalles.
+## 📝 Notas de desarrollo
 
-🛠️ Stack Tecnológico
-Tecnología	Versión	Propósito
-Laravel	12.0	Framework principal
-PHP	^8.2	Lenguaje de programación
-Blade	-	Sistema de templates
-MySQL	8.0+	Base de datos
-PestPHP	^3.8	Pruebas automatizadas
-Laravel Sail	^1.41	Entorno Docker
-Laravel Pint	^1.24	Formateo de código
-FakerPHP	^1.23	Datos de prueba
-📝 Notas de Desarrollo
-Estado: Activo
+- **Estado**: Activo
+- **Fecha inicial**: 2 de septiembre de 2025
+- **Rama principal**: `main`
 
-Fecha Inicial: 2 de septiembre de 2025
+## 📄 Licencia
 
-Rama Principal: main
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
 
-Últimas Actualizaciones: Migraciones activas
+## 📞 Contacto
 
-📞 Contacto
-Repositorio: Camilocostas/adminSena
-
-Issues: GitHub Issues
+- Repositorio: [Camilocostas/adminSena](https://github.com/Camilocostas/adminSena)
+- Issues: [GitHub Issues](https://github.com/Camilocostas/adminSena/issues)
